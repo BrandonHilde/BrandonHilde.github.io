@@ -1,423 +1,372 @@
 @font-face {
-    font-family: bree;
-    src: url('../Bree_Serif/BreeSerif-Regular.ttf');
+	font-family: bree;
+	src: url('../Bree_Serif/BreeSerif-Regular.ttf');
+	font-display: swap;
 }
 
-body
-{
-	margin:0px;
-	padding:0px;
+:root {
+	--green: rgb(179, 245, 182);
+	--wheat: wheat;
+	--violet: rgb(209, 179, 245);
+	--hover: rgb(255, 211, 129);
+}
+
+/* Only the main page: the privacy policy page shares this file */
+.fullBox, .fullBox *, .fullBox *::before, .fullBox *::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	padding: 0;
 	background-image: url('../img/clothDark.jpg');
 }
-#defaultPage{
-	display: table;
-    width: 100%;
+
+[hidden] {
+	display: none !important;
 }
-.mail
-{
-	float: right;
-	padding: 17px;
-    padding-top: 12px;
-    background-color: black;
-    color: wheat;
-    cursor: pointer;
-	font-family: 'bree';
-    font-size: 16px;
-    border-bottom-left-radius: 1vw;
-	border-top-right-radius: 0.72vw;
-}
-.mail:hover
-{
-   /* background-color: #1d1d1d;*/
-    color:  rgb(255, 211, 129);
-    cursor: pointer;
-}
-#emailvalue
-{
-	border: 2px solid wheat;
-	border-radius: 50px;
-	padding: 20px;
-	margin-right: auto;
-	margin-left: auto;
-	display: inline-flex;
-	cursor: pointer;
-}
-.top
-{
-	height: 150px;
-    width: 100%;
-    border-bottom: 4px solid black;
-}
-.logo
-{
-    float: left;
-    height: 120px;
-    width: 120px;
-    margin: 10px;
-    border: 2px solid wheat;/*#f5ab6e;*/
-    background-size: cover;
-    background-image: url('../img/profile1.png');
-    background-repeat: no-repeat;
-    border-radius: 10px;
-}
-.heading{
-	font-size: 40px;
-    margin-top: 26px;
-    height: 100px;
-    width: 65%;
-	text-shadow: -2px 3px 0px wheat;
-    text-align: center;
-    display: inline-block;
-    font-family: bree;
-	cursor: pointer;
+
+/* The page: light cloth on dark cloth */
+
+.fullBox {
+	max-width: 1040px;
+	margin: 20px auto 40px;
+	border: 2px solid black;
+	border-radius: 14px;
+	box-shadow: 0px 5px 16px black;
+	background-color:#b0ffb9;
+	font-family: bree, Georgia, serif;
+	font-size: 17px;
+	line-height: 1.45;
 	color: black;
 }
-.inner{
-	margin: 12px;
+
+.fullBox p {
+	margin: 0 0 12px;
+	max-width: 62ch;
+}
+
+.fullBox button {
+	font-family: inherit;
+	border: 0;
+	cursor: pointer;
+}
+
+.fullBox a:focus-visible,
+.fullBox button:focus-visible,
+.code:focus-visible {
+	outline: 3px solid black;
+	outline-offset: 3px;
+}
+
+/* Header */
+
+.top {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	padding: 14px;
+	border-bottom: 4px solid black;
+}
+
+.logo {
+	flex: none;
+	width: 120px;
+	height: 120px;
+	border: 2px solid black;
+	border-radius: 10px;
+}
+
+.heading h1 {
+	margin: 0;
+	font-size: 44px;
+	font-weight: normal;
+	line-height: 1.1;
+	text-shadow: -2px 3px 0px #46e34e;
+}
+
+.heading h1 a {
+	color: black;
+	text-decoration: none;
+}
+
+.mail {
+	position: absolute;
+	top: 0;
+	right: 0;
+	padding: 14px 18px 16px;
+	background-color: black;
+	color: wheat;
+	font-size: 16px;
+	border-radius: 0 10px 0 14px;
+}
+
+.mail:hover {
+	color: var(--hover);
+}
+
+/* Stitched patches */
+
+#defaultPage {
+	display: grid;
+	gap: 24px;
+	padding: 24px;
+	background-color: #f6fbf3;
+	border-radius: 0 0 12px 12px;
+}
+
+.inner {
+	min-width: 0;
+	padding: 18px 20px 22px;
 	border: 2px dashed black;
-	border-radius: 1vw;
-	height: fit-content;
-	padding: 1.2vw;
-	padding-bottom: 2.4vw;
+	border-radius: 14px;
 }
 
-.innerGreen{
+.innerGreen { background-color: #c3f6ca; }
+.innerWheat { background-color: #ffe2ad; }
+.innerViolet { background-color: #dfcdfb; }
 
-    background-color: rgba(179, 245, 182, 0.316);
-}
-
-.innerViolet{
-
-    background-color:  rgba(209, 179, 245, 0.21);
-}
-
-.innerWheat{
-	background-color: #ffa6002e;
-}
-
-.rightUp
-{
-	margin-right: 24px;
-    margin-top: 24px;
-}
-.leftUp{
-	margin-left: 24px;
-    margin-top: 24px;
-}
-.leftSide{
-	margin-left: 24px;
-}
-.rightSide{
-	margin-right: 24px;
-}
-.midUp{
-    margin-top: 24px;
-}
-
-.linkSpace 
-{
-	margin-top: 15px;
-}
-.linkHead
-{
-	font-family: 'bree';
-    font-size: 18px;
+.linkHead {
+	margin: 0 0 14px;
+	padding-bottom: 2px;
+	font-size: 20px;
+	font-weight: normal;
 	border-bottom: 2px solid black;
 }
 
-.linkHead:hover
-{
-
+.pair > *, .trio > * {
+	min-width: 0;
 }
 
-
-.linkGreen
-{
-    color: rgb(179, 245, 182);
+.pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px;
+	margin-bottom: 18px;
 }
 
-.linkViolet
-{
-    color: rgb(209, 179, 245);
+.trio {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
 }
 
-.linkWheat
-{
-    color: wheat;
+.cards {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
 }
 
-.link
-{
-	font-family: 'bree';
-    font-size: 14px;
-	padding: 3px 14px 6px 14px;
-    text-align: center;
-    background-color: black;
-    border-radius: 20px;
-    margin: auto;
-    margin-bottom: 1vw;
-    min-width: 30vw;
-    text-decoration: none;
+/* Pill links */
+
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 8px;
 }
 
-.link:hover
-{
-	cursor: pointer;
-	color: rgb(255, 211, 129);
-	/*background-image: url('../img/clothDark.jpg');*/
-}
-
-.mid
-{
-	height:600px;
-	width:100%;
-	overflow: hidden;
-}
-.cont
-{
-	height: fit-content;
-    display: flex;
-
-}
-.square
-{
-	width:33.33%;
-	height:100%;
-	display:inline-block;
-}
-.one
-{
-	float:left;
-}
-.two
-{
-	margin-right:auto;
-	margin-left: auto;
-}
-.three
-{
-	float:right
-}
-
-.fullBox {
-	max-width: 800px;
-	width: 100vw;
-	border: 2px solid black;
-	box-shadow: 0px 5px 16px black;
-	border-radius: 1vw;
-	min-height: 300px;
-	background-image: url('../img/cloth.jpg');
-	margin-left: auto;
-	margin-right: auto;
-	margin-top: 20px;
-	margin-bottom: 40px;
-}
-
-#contactPage{
-	height: 100%;
+.link {
+	display: inline-block;
+	padding: 5px 14px 7px;
 	background-color: black;
-	border-top: 4px solid black;
-	color: wheat;
+	border-radius: 20px;
+	font-size: 15px;
+	line-height: 1.3;
+	text-decoration: none;
 }
-.hide{
-	width: 50px;
-    height: 52px;
-    padding: 26px;
-    cursor: pointer;
+
+.linkGreen { color: var(--green); }
+.linkWheat { color: var(--wheat); }
+.linkViolet { color: var(--violet); }
+
+.link:hover {
+	color: var(--hover);
 }
-.contactForm{
-	width: 80%;
-	margin: auto;
-	padding: 50px 10px 10px;
-	text-align: center;
+
+/* Code and screenshots */
+
+.code {
+	display: grid;
+	align-items: center;
+	margin: 0;
+	padding: 18px 22px;
+	overflow-x: auto;
+	background-color: black;
+	color: var(--green);
+	border-radius: 10px;
+	font: 16px/1.7 ui-monospace, Consolas, Menlo, 'DejaVu Sans Mono', monospace;
+}
+
+.why {
+	align-self: center;
+	margin: 0;
+	padding-left: 24px;
 	font-size: 20px;
-	font-family: bree;
+	line-height: 1.3;
 }
 
-@media screen and (max-width:1024px)
-{
-	.mid
-	{
-		height:auto;
-		width:100%;
-		overflow: hidden;
+.why li + li {
+	margin-top: 12px;
+}
+
+.shot {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 2px solid black;
+	border-radius: 10px;
+}
+
+.app {
+	text-decoration: none;
+}
+
+.app:hover .link {
+	color: var(--hover);
+}
+
+.appName {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 12px;
+}
+
+/* Contact */
+
+#contactPage {
+	min-height: 560px;
+	background-color: black;
+	color: wheat;
+	border-radius: 0 0 11px 11px;
+}
+
+.hide {
+	display: block;
+	padding: 24px;
+	background: none;
+	color: wheat;
+	line-height: 0;
+}
+
+.hide:hover {
+	color: var(--hover);
+}
+
+.contactForm {
+	padding: 10px 20px 60px;
+	text-align: center;
+}
+
+.contactForm img {
+	display: block;
+	width: min(60%, 420px);
+	height: auto;
+	margin: 0 auto 44px;
+}
+
+#emailvalue {
+	max-width: 100%;
+	padding: 16px 26px 18px;
+	background: none;
+	color: wheat;
+	border: 2px solid wheat;
+	border-radius: 50px;
+	font-size: 20px;
+	overflow-wrap: anywhere;
+}
+
+#emailvalue:hover {
+	color: var(--hover);
+	border-color: var(--hover);
+}
+
+.contactForm #emailHint {
+	margin: 14px auto 0;
+	font-size: 16px;
+}
+
+#contactPage button:focus-visible {
+	outline-color: wheat;
+}
+
+#contactPage .hide:focus-visible {
+	outline-offset: -10px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 960px) {
+	.cards {
+		grid-template-columns: 1fr 1fr;
 	}
-	.hide{
-		width: 90px;
-		height: 90px;
-		padding: 46px;
-		cursor: pointer;
+	.code {
+		font-size: 1.5vw;
 	}
-	.mail
-	{
-		float: right;
-		font-family: 'bree';
-		padding: 2.25vw;
-		background-color: black;
-		position:relative;
-		right: -3px;
-		top: -3px;
-		color: wheat;
-		cursor: pointer;
-		font-size: 4.4vw;
-		border-bottom-left-radius: 4vw;
+}
+
+@media (max-width: 860px) {
+	.trio {
+		grid-template-columns: 1fr;
+		gap: 26px;
 	}
-	.contactForm{
-		width: 80%;
-		margin: auto;
-		padding: 50px 10px 10px;
-		text-align: center;
-		font-size: 5vw;
-		font-family: bree;
+}
+
+@media (max-width: 720px) {
+	.pair {
+		grid-template-columns: 1fr;
 	}
-	.top
-	{
-		height: 24vw;
-		width: 100%;
-		border-bottom: 8px solid black;
+	.code {
+		font-size: 16px;
 	}
+}
+
+@media (max-width: 1060px) {
 	.fullBox {
-		max-width: 100vw;
-		width: 100vw;
-		height: auto;
-		border: 5px solid black;
-		box-shadow: 0px 5px 16px black;
-		border-radius: 0px;
-		min-height: 300px;
-		background-size: 72vw;
-		background-image: url('../img/cloth.jpg');
-		margin-left: auto;
-		margin-right: auto;
-		margin-top: 0px;
-		padding-bottom: 50px;
+		margin: 0 auto;
+		border-radius: 0;
+		border-width: 0 2px;
 	}
-	.logo
-	{
-		float: left;
-		height: 20vw;
-		width: 20vw;
-		margin: 10px;
-		border: 3px solid wheat;/*#f5ab6e;*/
-		background-size: contain;
-		background-image: url('../img/profile.jpg');
-		background-repeat: no-repeat;
-		border-radius: 10px;
+	.mail {
+		border-top-right-radius: 0;
 	}
-	.heading{
-		font-size: 7.4vw;
-		margin-top: 10px;
-		height: 100px;
-		width: 45%;
-		text-shadow: -2px 3px 0px wheat;
-		text-align: center;
-		display: inline-block;
-		font-family: bree;
-	}
-	.square
-	{
-		width:100%;
-		height:auto;
-		display:inline-block;
-	}
-
-	.linkGreen
-	{
-		color: rgb(179, 245, 182);
-	}
-
-	.linkViolet
-	{
-		color: rgb(209, 179, 245);
-	}
-
-	.linkWheat
-	{
-		color: wheat;
-	}
-
-	.innerGreen{
-
-		background-color: rgba(179, 245, 182, 0.316);
-	}
-	
-	.innerViolet{
-	
-		background-color:  rgba(209, 179, 245, 0.21);
-	}
-	
-	.innerWheat{
-		background-color: #ffa6002e;
-	}
-
-	.inner{
-		margin: 36px;
-		margin-bottom:0;
-		border: 5px dashed black;
-		border-radius: 4vw;
-		height: max-content;
-		padding: 6vw;
-	}
-
-	.rightUp
-	{
-		margin-right: auto;
-		margin-top: 0px;
-	}
-	.leftUp{
-		margin-left: auto;
-		margin-top: 0px;
-	}
-	.leftSide{
-		margin-left: auto;
-	}
-	.rightSide{
-		margin-right: auto;
-	}
-	.midUp{
-		margin-top: 0px;
-	}
-	.linkHead
-	{
-		font-family: 'bree';
-		font-size: 48px;
-		border-bottom: 8px solid black;
-	}
-	
-	.linkHead:hover
-	{
-	
-	}
-	
-	.link
-	{
-		font-family: 'bree';
-		font-size: 40px;
-		padding: 12px 52px 20px 52px;
-		text-align: center;
-		background-color: black;
-		border-radius: 50px;
-		margin: 1vw;
-		margin-bottom: 1vw;
-		min-width: 30vw;
-		text-decoration: none;
-	}
-	
-	.link:hover
-	{
-		cursor: pointer;
-		color: rgb(255, 211, 129);
-		/*background-image: url('../img/clothDark.jpg');*/
-	}
-
-	.linkSpace 
-	{
-		margin-top: 48px;
-	}
-
-	.cont{
-		height: fit-content;
-		display: block;
+	#defaultPage, #contactPage {
+		border-radius: 0;
 	}
 }
 
-/*#f5ab6e*/
+@media (max-width: 600px) {
+	#defaultPage {
+		padding: 16px;
+		gap: 18px;
+	}
+	.cards {
+		grid-template-columns: 1fr;
+		gap: 18px;
+	}
+	.inner {
+		padding: 16px 16px 20px;
+	}
+	.top {
+		gap: 14px;
+		padding: 58px 14px 14px;
+	}
+	.logo {
+		width: 84px;
+		height: 84px;
+	}
+	.heading h1 {
+		font-size: clamp(24px, 8vw, 40px);
+	}
+	.mail {
+		padding: 10px 16px 12px;
+	}
+	.link {
+		padding: 8px 16px 10px;
+	}
+	.code {
+		padding: 18px 12px;
+		font-size: clamp(10px, 3.05vw, 16px);
+	}
+}

@@ -1,34 +1,42 @@
-
-function ShowContact()
-{
-    var defpage = document.getElementById("defaultPage");
+// The privacy policy page loads this file too, so only set up what's on the page.
+(function () {
+    var openButton = document.getElementById("contactOpen");
+    var closeButton = document.getElementById("contactClose");
+    var page = document.getElementById("defaultPage");
     var contact = document.getElementById("contactPage");
     var email = document.getElementById("emailvalue");
+    var hint = document.getElementById("emailHint");
 
-    defpage.style.display = "none";
-    contact.style.display = "block";
+    if (!openButton || !contact) return;
 
     //broken up to prevent webscraping of the email
-    email.innerHTML = "brandon.hilde";
-    email.innerHTML += "@icloud.com";
-}
+    var address = "brandon.hilde" + "@" + "icloud.com";
 
-function HideContact()
-{
-    var defpage = document.getElementById("defaultPage");
-    var contact = document.getElementById("contactPage");
+    function showContact(show) {
+        page.hidden = show;
+        contact.hidden = !show;
+        openButton.hidden = show;
+        email.textContent = show ? address : "";
+        hint.textContent = "Click to copy";
+        window.scrollTo(0, 0);
+        (show ? closeButton : openButton).focus({ preventScroll: true });
+    }
 
-    defpage.style.display = "block";
-    contact.style.display = "none";
-    
-}
+    openButton.addEventListener("click", function () { showContact(true); });
+    closeButton.addEventListener("click", function () { showContact(false); });
 
-function CopyEmail()
-{
-    //broken up to prevent webscraping of the email
-    navigator.clipboard.writeText('brandon.hilde'+'@icloud.com');
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !contact.hidden) showContact(false);
+    });
 
-    var email = document.getElementById("emailvalue");
+    email.addEventListener("click", function () {
+        var copied = navigator.clipboard
+            ? navigator.clipboard.writeText(address)
+            : Promise.reject();
 
-    email.innerHTML = "Copied Email!";
-}
+        copied.then(
+            function () { hint.textContent = "Copied!"; },
+            function () { hint.textContent = "Couldn't copy it. Select the address instead."; }
+        );
+    });
+})();
